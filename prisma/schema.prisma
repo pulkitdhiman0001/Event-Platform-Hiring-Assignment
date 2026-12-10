@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model organization {
+  id                       Int     @id @default(autoincrement())
+  logoURL                  String?
+  organization_name        String
+  email                    String  @unique
+  phone                    String  @unique
+  password                 String
+  organization_description String?
+}
+
+enum EventMode {
+  OFFLINE
+  ONLINE
+  HYBRID
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+model event {
+  id            Int         @id @default(autoincrement())
+  event_name    String
+  category      String
+  description   String
+  date          DateTime
+  startsAt      DateTime
+  endsAt        DateTime
+  timezone      String      @default("Asia/Kolkata")
+  mode          EventMode   @default(OFFLINE)
+  venueName     String?
+  mapLink       String?
+  address       String?
+  organizer     String
+  contactEmail  String
+  contactPhone  String
+  bannerURL     String?
+  eventLogo     String?
+  promoVideoUrl String?
+  status        EventStatus @default(DRAFT)
+  // landingPage   LandingPage?
+}
+
+// model LandingPage {
+//   id           Int               @id @default(autoincrement())
+//   template     String            @default("classic")
+//   pageHeading  String
+//   subHeading   String
+//   highlights   String[]
+//   heroImageUrl String?
+//   theme        Json
+//   eventId      Int               @unique
+//   event        event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+//   sections     LandingSections[]
+// }
+
+// enum SectionType {
+//   ABOUT
+//   SCHEDULE
+//   SPEAKERS
+//   SPONSORS
+//   VENUE
+//   FAQ
+//   CONTACT
+//   CUSTOM // free rich-text block (optional)
+// }
+
+// model LandingSections{
+//   id String @id @default(cuid())
+//   landingPageid Int
+//   type SectionType
+//   title String
+//   position Int
+//   isVisible Boolean @default(true)
+//   content Json
+//   landingPage LandingPage @relation(fields: [landingPageid], references: [id], onDelete: Cascade)
+
+// }
